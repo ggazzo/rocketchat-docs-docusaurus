@@ -1,0 +1,8 @@
+{
+  "label": "Email",
+  "position": 6,
+  "link": {
+    "type": "generated-index",
+    "slug": "/docs/email"
+  }
+}

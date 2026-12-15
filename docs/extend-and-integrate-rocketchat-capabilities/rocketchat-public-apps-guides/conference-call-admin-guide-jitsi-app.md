@@ -1,0 +1,13 @@
+---
+title: "Jitsi app"
+slug: /docs/conference-call-admin-guide-jitsi-app
+sidebar_position: 8
+custom_edit_url: null
+---
+
+# Jitsi app
+**Private notes**
+
+**This article has been added with internal redirections. Please do not remove this article.**
+
+Only visible to selected team account(s), reader(s), and/or security group(s)

@@ -1,0 +1,110 @@
+---
+title: "Code Style Guide"
+description: "Follow the Rocket Chat code style guide. Write clean, consistent, and secure code for collaboration projects."
+slug: /docs/code-style-guide
+sidebar_position: 2
+custom_edit_url: null
+---
+
+# Code Style Guide
+This guide aims to provide a clear understanding of the Rocket.Chat project's code style, enabling contributors to effectively participate in the project. Before diving into the code, it's important to understand the [development workflows](/docs/development-workflow) of Rocket.Chat. It covers aspects such as issue assignment, pull request process, and branching strategies. The Rocket.Chat code style guide provides further guidelines to maintain consistency and quality in the codebase.
+
+Key points include:
+
+1.  **Language and UI engine:** TypeScript is now the default language for projects.
+
+2.  **Component library:** The [Fuselage](https://github.com/RocketChat/Rocket.Chat.Fuselage), a component library based on React, is used for Rocket.Chat UI. Check it out when contributing to the Rocket.Chat UI and feel free to contribute new components or fixes.
+
+3.  **Best practices:** Most of the coding standards are covered by ESLint configured at [.eslintrc](https://github.com/RocketChat/Rocket.Chat/blob/develop/apps/meteor/.eslintrc.json), and most of them came from our own [ESLint config package](https://github.com/RocketChat/eslint-config-rocketchat).
+
+Things not covered by `eslint`:
+
+- Prefer longer/descriptive variable names, e.g. `error` vs `err`, unless dealing with common record properties already shortened, e.g. `rid` and `uid`
+
+- Use return early pattern.
+
+- Prefer `Promise` over `callbacks`
+
+- Prefer `await` over `then/catch` (also valid for unit/e2e test callbacks)
+
+- Queries should be created inside models, not outside. The query description should be inside the model class.
+
+- Avoid hardcoding fields inside models. The same method can be used for different purposes, using different fields.
+
+- Prefer creating and calling REST endpoints over Meteor methods.
+
+- v1 REST endpoints should follow the following pattern: `/api/v1/dashed-namespace.camelCaseAction`
+
+- Avoid "internal" `Meteor.call` . Server code should not use `Meteor.call`.
+
+- Before submitting a PR you should get no errors on `eslint`. To check your files run:
+
+```
+yarn lint
+```
+
+:::note
+
+We provide a [.editorconfig](https://github.com/RocketChat/Rocket.Chat/blob/develop/.editorconfig) and an [.eslintrc](https://github.com/RocketChat/Rocket.Chat/blob/develop/apps/meteor/.eslintrc.json), file that will help you to keep some standards in place.
+
+:::
+
+1.  **Testing:** Two types of tests are run on Rocket.Chat: unit tests and end-to-end tests. The major difference is that end-to-end tests require a Rocket.Chat instance running to execute the API and UI checks.
+
+- **End-to-end tests**: First, you need to run a Rocket.Chat server on **Test Mode** and on an **empty database**:
+
+```
+# Running with a local mongodb database
+MONGO_URL=mongodb://locEnd-to-Endty MONGO_OPLOG_URL=mongodb://localhost/local TEST_MODE=true meteor
+```
+
+```
+# Running with a local mongodb database but cleaning it before
+mongo --eval "db.dropDatabase()" empty && MONGO_URL=mongodb://localhost/empty MONGO_OPLOG_URL=mongodb://localhost/local TEST_MODE=true meteor
+```
+
+Now you can run the tests in the `apps/meteor` folder with:
+
+```
+yarn test:e2e
+```
+
+- **Unit tests**: Unit tests are simpler to set up and run. They do not require a working Rocket.Chat instance.
+
+```
+yarn testunit
+```
+
+It's possible to run on watch mode as well in the `apps/meteor` folder with:
+
+```
+yarn testunit-watch
+```
+
+:::danger
+
+1.  Before pushing your code or submitting a pull request, it's crucial to run the lint and tests. If these steps are skipped, your contribution might fail the Continuous Integration (CI) checks, causing delays in the review process. Reviewers will then need to request fixes, which further postpone the evaluation of your contribution
+
+2.  Rocket.Chat uses [husky](https://www.npmjs.com/package/husky) to run the **lint** and **unit tests** before proceeding to the code push process, so you may notice a delay when pushing your code to your repository.
+
+:::
+
+1.  **PR titles:** PR titles are used when creating the changelog. Keep them short, concise, and user-focused. Use appropriate tags to describe your PR (e.g., fix:, feat:, etc.). For more information, refer to these resources: [branching pull requests](/docs/development-workflow#branching-and-pull-requests), [adding changeset to your pull request](/docs/development-workflow#branching-and-pull-requests), and [pull request's tags](/docs/pull-requests-tags).
+
+2.  **Security best practices**: In the process of developing APIs, it's crucial to maintain a strong focus on data security and efficiency. This means you should avoid exposing any unnecessary data in the API responses. When it's required to expose sensitive data, always ensure that the appropriate permissions are checked or new ones are created. It's also important to remember that all new APIs must have rate limiters in place to prevent abuse and maintain service stability.
+
+    1.  User data handling is another critical aspect. When rendering data, user input should always be properly escaped to prevent potential security vulnerabilities such as injection attacks.
+
+    2.  On the server side, it's essential to impose restrictions on the size of the user input to prevent excessive data load.
+
+    3.  Furthermore, even if validations are being executed on the client side, they should always be mirrored and executed on the server side as well. This dual validation approach ensures data integrity and security, as client-side validations can be bypassed.
+
+3.  **Performance best practices**: When interacting with the database, it's recommended to specify only the necessary fields in your queries rather than retrieving full documents. This approach enhances performance and reduces unnecessary data load. Additionally, it's important to limit the number of records returned by a query to a reasonable amount to prevent overwhelming the system with excessive data.
+
+    1.  Indexing is another crucial aspect of database management. Always ensure your queries are utilizing indexes for faster data retrieval. If they're not, it's advisable to create new indexes to improve query performance. In terms of task execution, favor the use of queues over long-running executions. This approach helps manage system resources more efficiently and improves overall performance.
+
+    2.  Monitoring is also key in maintaining a healthy system. Therefore, create new metrics whenever possible to measure various aspects of the system. This will provide valuable insights and help identify potential areas for improvement.
+
+    3.  Lastly, make use of caching whenever possible. Caching data and responses can significantly reduce load times and server demand, leading to a more responsive and efficient system.
+
+4.  **Contributor License Agreement:** To have your contribution accepted, you must sign the [Contributor License Agreement](https://cla-assistant.io/RocketChat/Rocket.Chat). In case you submit a pull request before signing the CLA GitHub will alert you with a new comment asking you to sign and will block the pull request from being merged by us. Please review and sign our [CLA](https://cla-assistant.io/RocketChat/Rocket.Chat).

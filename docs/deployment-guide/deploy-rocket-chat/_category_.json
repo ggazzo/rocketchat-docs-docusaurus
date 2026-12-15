@@ -1,0 +1,8 @@
+{
+  "label": "Deploy Rocket.Chat",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/docs/deploy-rocket-chat"
+  }
+}

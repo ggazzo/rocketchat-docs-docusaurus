@@ -41,7 +41,7 @@ const config: Config = {
     announcementBar: {id: 'trial', content: 'Unofficial Docusaurus trial. The official docs are at <a href="https://docs.rocket.chat">docs.rocket.chat</a>.', isCloseable: false},
     navbar: {
       title: 'Rocket.Chat Docs',
-      logo: {alt: 'Rocket.Chat', src: 'img/rocketchat-logo.png'},
+      logo: {alt: 'Rocket.Chat', src: 'img/rocketchat-logo.png', srcDark: 'img/rocketchat-logo.png'},
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Documentation'},
         {href: 'https://docs.rocket.chat/', label: 'Home', position: 'right'},

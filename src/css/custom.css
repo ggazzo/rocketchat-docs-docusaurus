@@ -59,6 +59,11 @@
   --ifm-color-primary-light: #97c9fd;
   --ifm-color-primary-lighter: #a8d2fd;
   --ifm-color-primary-lightest: #daebfe;
+  --ifm-menu-color: var(--rc-text);
+  --ifm-menu-color-active: #f7f8fa;
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: var(--rc-tint);
+  --ifm-navbar-link-color: var(--rc-text);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
@@ -160,3 +165,7 @@ div[class*='announcementBar'] {
 
 /* Hide empty header rows left by the Document360 export */
 .theme-doc-markdown thead tr:not(:has(th:not(:empty))) { display: none; }
+
+/* Active sidebar item: readable in both themes */
+.menu__link--active:not(.menu__link--sublist) { color: var(--ifm-menu-color-active); background: transparent; }
+.menu__link--active:not(.menu__link--sublist):hover { background: var(--rc-tint); }

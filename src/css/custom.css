@@ -1,30 +1,162 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
+/* Theme close to docs.rocket.chat (Document360 + Rocket.Chat Fuselage palette) */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --rc-red: #f5455c;
+  --rc-text: #2f343d;
+  --rc-hint: #6c727a;
+  --rc-line: #e4e7ea;
+  --rc-tint: #f4f4f4;
+  --rc-dark: #2f343d;
+
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-font-color-base: var(--rc-text);
+  --ifm-heading-color: #1f2329;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.65;
+  --ifm-heading-font-weight: 700;
+  --ifm-h1-font-size: 2rem;
+  --ifm-h2-font-size: 1.6rem;
+  --ifm-h3-font-size: 1.25rem;
+
+  --ifm-color-primary: #095ad2;
+  --ifm-color-primary-dark: #0851bd;
+  --ifm-color-primary-darker: #084db3;
+  --ifm-color-primary-darkest: #063f93;
+  --ifm-color-primary-light: #0a63e7;
+  --ifm-color-primary-lighter: #1068f3;
+  --ifm-color-primary-lightest: #3482f5;
+  --ifm-link-decoration: underline;
+  --ifm-link-hover-decoration: underline;
+
+  --ifm-navbar-height: 60px;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--rc-text);
+  --ifm-toc-border-color: var(--rc-line);
+  --ifm-hr-background-color: var(--rc-line);
+  --ifm-code-font-size: 90%;
+  --ifm-menu-color: var(--rc-text);
+  --ifm-menu-color-active: #1f2329;
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: var(--rc-tint);
+  --doc-sidebar-width: 285px !important;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+  --docusaurus-announcement-bar-height: auto;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --rc-text: #e4e7ea;
+  --rc-hint: #9ea2a8;
+  --rc-line: #393f47;
+  --rc-tint: #262931;
+  --rc-dark: #e4e7ea;
+  --ifm-heading-color: #f7f8fa;
+  --ifm-background-color: #1f2329;
+  --ifm-background-surface-color: #1f2329;
+  --ifm-color-primary: #76b7fc;
+  --ifm-color-primary-dark: #55a5fb;
+  --ifm-color-primary-darker: #449cfb;
+  --ifm-color-primary-darkest: #1281fa;
+  --ifm-color-primary-light: #97c9fd;
+  --ifm-color-primary-lighter: #a8d2fd;
+  --ifm-color-primary-lightest: #daebfe;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Navbar: white bar, logo left, links right, dark pill buttons */
+.navbar {
+  border-bottom: 1px solid var(--rc-line);
+  padding: 0 1.5rem;
+}
+.navbar__logo { height: 26px; margin-right: 1.5rem; }
+.navbar__title { display: none; }
+.navbar__item.navbar__link { font-size: 15px; font-weight: 500; padding: 0 0.75rem; }
+.navbar__link--active { color: var(--rc-text); }
+.navbar__link:hover { color: var(--rc-red); text-decoration: none; }
+.navbar .rc-btn {
+  background: var(--rc-dark);
+  color: var(--ifm-background-color, #fff) !important;
+  border-radius: 6px;
+  padding: 0.5rem 1rem !important;
+  margin-left: 0.75rem;
+  font-weight: 500;
+}
+.navbar .rc-btn:hover { opacity: 0.88; color: var(--ifm-background-color, #fff) !important; }
+.navbar .rc-btn svg { display: none; }
+[data-theme='light'] .navbar .rc-btn { color: #fff !important; }
+
+/* Announcement bar: subtle grey strip like the breadcrumb band */
+div[class*='announcementBar'] {
+  background: var(--rc-tint) !important;
+  color: var(--rc-hint) !important;
+  border-bottom: 1px solid var(--rc-line);
+  font-size: 13px;
+}
+
+/* Sidebar: plain list, no pill highlight, chevrons on the left feel */
+.theme-doc-sidebar-container { border-right: 1px solid var(--rc-line) !important; }
+.menu { padding: 1rem 0.75rem; font-size: 14px; }
+.menu__link { padding: 0.3rem 0.6rem; border-radius: 4px; font-weight: 400; text-decoration: none !important; }
+.menu__link--active:not(.menu__link--sublist) { font-weight: 600; }
+.menu__link--active:not(.menu__link--sublist)::before { content: '•'; margin-right: 0.45rem; }
+.menu__list-item-collapsible { border-radius: 4px; }
+.menu__list .menu__list { border-left: 1px solid var(--rc-line); margin-left: 0.6rem; padding-left: 0.3rem; }
+
+/* Breadcrumb as a light band */
+.theme-doc-breadcrumbs { margin-bottom: 1.25rem; }
+.breadcrumbs__link { font-size: 14px; background: none; color: var(--rc-hint); text-decoration: none; }
+.breadcrumbs__item--active .breadcrumbs__link { color: var(--rc-text); font-weight: 500; background: none; }
+
+/* Article */
+.theme-doc-markdown h1 {
+  font-size: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rc-line);
+  margin-bottom: 1.5rem;
+}
+.theme-doc-markdown h2 { margin-top: 2.25rem; }
+.theme-doc-markdown a { text-underline-offset: 2px; }
+.theme-doc-markdown img { border-radius: 4px; }
+.theme-doc-markdown table { font-size: 15px; display: table; width: 100%; }
+.theme-doc-markdown table th { background: var(--rc-tint); }
+.theme-doc-markdown details { border: 1px solid var(--rc-line); background: var(--ifm-background-color); border-radius: 6px; }
+
+/* Right column: "IN THIS ARTICLE" */
+.theme-doc-toc-desktop { border-left: 1px solid var(--rc-line); padding-left: 0.5rem; }
+.theme-doc-toc-desktop::before {
+  content: 'IN THIS ARTICLE';
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--rc-hint);
+  padding: 0 0 0.5rem 1rem;
+}
+.table-of-contents { border-left: none; font-size: 13.5px; }
+.table-of-contents__link { color: var(--rc-hint); text-decoration: none; }
+.table-of-contents__link--active { color: var(--rc-text); font-weight: 600; }
+
+/* Pager like "Previous article / Next article" */
+.pagination-nav__link { border-color: var(--rc-line); border-radius: 6px; text-decoration: none; }
+.pagination-nav__sublabel { color: var(--rc-hint); }
+.pagination-nav__label { color: var(--rc-text); }
+
+/* Footer: light, single line */
+.footer { background: var(--ifm-background-color); border-top: 1px solid var(--rc-line); padding: 1rem; }
+.footer__copyright { color: var(--rc-hint); font-size: 13px; }
+
+/* Navbar links: no underline, no external-link icon */
+.navbar a, .navbar a:hover { text-decoration: none !important; }
+.navbar__item svg[class*='iconExternalLink'] { display: none; }
+
+/* Sidebar: chevron on the left, no grey block on the open category */
+.menu__list-item-collapsible { flex-direction: row-reverse; justify-content: flex-end; }
+.menu__list-item-collapsible:hover, .menu__list-item-collapsible--active { background: transparent; }
+.menu__caret { padding: 0 0.2rem 0 0; }
+.menu__caret::before, .menu__link--sublist-caret::after { transform: rotate(90deg); background-size: 1.1rem; }
+.menu__list-item:not(.menu__list-item--collapsed) > .menu__list-item-collapsible > .menu__caret::before,
+.menu__list-item:not(.menu__list-item--collapsed) > .menu__link--sublist-caret::after { transform: rotate(180deg); }
+.menu__link--sublist-caret { flex-direction: row-reverse; justify-content: flex-end; }
+.menu__link--sublist-caret::after { margin-left: 0; margin-right: 0.35rem; }
+.menu__link:hover { background: var(--rc-tint); }
+
+/* Hide empty header rows left by the Document360 export */
+.theme-doc-markdown thead tr:not(:has(th:not(:empty))) { display: none; }
